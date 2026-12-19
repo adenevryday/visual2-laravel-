@@ -7,6 +7,8 @@ use App\Http\Controllers\OfferingController;
 use App\Http\Controllers\KrsController;
 use App\Http\Controllers\ApprovalController;
 use App\Http\Controllers\GradeController;
+use App\Http\Controllers\KhsController;
+use App\Http\Controllers\DashboardController;
 Route::view('/', 'home');
 Route::middleware('guest')->group(function () {
     Route::get('/login',[AuthController::class,'form'])->name('login');
@@ -14,8 +16,8 @@ Route::middleware('guest')->group(function () {
 });
 Route::post('/logout',[AuthController::class,'logout'])
     ->middleware('auth')->name('logout');
-Route::view('/dashboard','dashboard')->middleware('auth')
-    ->name('dashboard');
+Route::get('/dashboard',DashboardController::class)
+    ->middleware('auth')->name('dashboard');
 Route::middleware(['auth','role:admin'])->prefix('admin')
     ->group(function () {
     Route::get('/users',[UserController::class,'index'])->name('users.index');
@@ -37,6 +39,7 @@ Route::middleware(['auth','role:mahasiswa'])->prefix('mahasiswa')
     Route::post('/krs',[KrsController::class,'store'])->name('krs.store');
     Route::delete('/krs/{enrollment}',[KrsController::class,'destroy'])
         ->name('krs.destroy');
+    Route::get('/khs',[KhsController::class,'index'])->name('khs.index');
 });
 Route::middleware(['auth','role:dosen'])->prefix('dosen')->group(function () {
     Route::get('/classes',[GradeController::class,'index'])
